@@ -10,6 +10,18 @@ python3 check_model_names.py assemblyai-skill llms-full.txt
 
 It exits with 1 if a name is gone, or if there is nothing to read. A name with a `retirement_date` is only a warning. It does not check speech model names.
 
+## Updating the files
+
+```bash
+python3 check_model_names.py --write gpt-5.6-luna --within 30 assemblyai-skill assemblyai-python-sdk
+```
+
+`--write` takes the model you want named instead. In code the old name is replaced. In a table the old row or entry is removed. `--within 30` also covers names that retire in the next 30 days. The replacement has to be on the live list with no retirement date, otherwise nothing changes.
+
+Sentences that mention a model aren't rewritten, so read the diff before you merge it. If a fallback may now be the same model as the one it backs up, the script prints `CHECK` with the line.
+
+On December 30, 2026 this command, run on the skill, the Python SDK and the two reference voice agents, edited 7 files and left no name that is gone. The skill's own `pytest -m codeblocks` still passed. `gpt-5.6-luna` is only an example. The account used here has no access to it, so the edited examples weren't sent to the Gateway.
+
 ## Result on December 30, 2026
 
 Read: the docs (`llms-full.txt`), the skill, the MCP server, both SDKs, the CLI, Blurt, and the voice agent starters and reference agents. The MCP server, the Node SDK, the CLI and the starters had nothing to report.
