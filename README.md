@@ -8,7 +8,7 @@ git clone --depth 1 https://github.com/AssemblyAI/assemblyai-skill
 python3 check_model_names.py assemblyai-skill llms-full.txt
 ```
 
-It exits with 1 if a name is gone. A name with a `retirement_date` is only a warning. It does not check speech model names.
+It exits with 1 if a name is gone, or if there is nothing to read. A name with a `retirement_date` is only a warning. It does not check speech model names.
 
 ## Result on December 30, 2026
 
@@ -55,5 +55,5 @@ RETIRES 2027-01-14 gpt-4.1
   llms-full.txt:66917
   llms-full.txt:67266
   llms-full.txt:68422
-19 places with a name that is gone, 13 with one that is being retired
+726 files read, 19 places with a name that is gone, 13 with one that is being retired
 ```
